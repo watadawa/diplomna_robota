@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EventFlow | Організація масових заходів</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">EF</span>
+          <div>
+            <strong>EventFlow</strong>
+            <span>вебзастосунок для організації масових заходів</span>
+          </div>
+        </div>
+
+        <label class="search-box">
+          <span>Пошук</span>
+          <input id="globalSearch" type="search" placeholder="Назва, місто, категорія..." autocomplete="off" />
+          <div id="citySuggestions" class="city-suggestions" hidden></div>
+        </label>
+
+        <div class="session-tools">
+          <label>
+            <span>Користувач</span>
+            <select id="userSelect"></select>
+          </label>
+          <div class="user-menu">
+            <button class="icon-button" id="userMenuButton" type="button" title="Меню користувача" aria-label="Меню користувача" aria-expanded="false">☰</button>
+            <div class="user-menu-panel" id="userMenuPanel" hidden>
+              <strong>Меню користувача</strong>
+              <button class="secondary" data-action="open-user-modal" data-role="participant" type="button">Новий учасник</button>
+              <button class="secondary" data-action="open-user-modal" data-role="organizer" type="button">Новий організатор</button>
+            </div>
+          </div>
+          <button class="icon-button" id="resetDemo" type="button" title="Повернути демо-дані" aria-label="Повернути демо-дані">↻</button>
+        </div>
+      </header>
+
+      <aside class="sidebar" aria-label="Головна навігація">
+        <nav id="mainNav"></nav>
+        <div class="sidebar-note">
+          <strong id="activeRole"></strong>
+          <span>Дані демо-версії зберігаються локально у браузері.</span>
+        </div>
+      </aside>
+
+      <main class="main">
+        <section class="event-hero">
+          <img src="assets/event-hall.png" alt="Конференц-зал із головною сценою та аудиторією" />
+          <div class="hero-copy">
+            <p>Система керування подіями</p>
+            <h1>Події, реєстрації, квитки, check-in та аналітика в одному вебзастосунку</h1>
+          </div>
+        </section>
+
+        <section class="metric-grid" id="metricGrid" aria-label="Ключові показники"></section>
+        <section id="view" class="view" aria-live="polite"></section>
+      </main>
+    </div>
+
+    <div class="modal" id="registrationModal" hidden>
+      <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="registrationTitle">
+        <div class="modal-head">
+          <div>
+            <p>Реєстрація учасника</p>
+            <h2 id="registrationTitle">Подія</h2>
+          </div>
+          <button class="icon-button" data-action="close-modal" type="button" title="Закрити" aria-label="Закрити">×</button>
+        </div>
+        <form id="registrationForm" class="form-grid">
+          <input type="hidden" name="eventId" />
+          <div id="registrationNotice" class="notice wide" hidden></div>
+          <label>
+            <span>ПІБ</span>
+            <input name="fullName" required placeholder="Ваше ім'я" />
+          </label>
+          <label>
+            <span>Email</span>
+            <input name="email" type="email" required placeholder="name@example.com" />
+          </label>
+          <label>
+            <span>Телефон</span>
+            <input name="phone" required placeholder="+380..." />
+          </label>
+          <label>
+            <span>Тип участі</span>
+            <select name="ticketType">
+              <option value="standard">Стандартна</option>
+              <option value="student">Студентська</option>
+              <option value="vip">VIP</option>
+            </select>
+          </label>
+          <label class="wide">
+            <span>Коментар</span>
+            <textarea name="note" rows="3" placeholder="Побажання або організаційні питання"></textarea>
+          </label>
+          <div class="form-actions wide">
+            <button class="secondary" data-action="close-modal" type="button">Скасувати</button>
+            <button type="submit" id="registrationSubmit">Зареєструватися</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal" id="userModal" hidden>
+      <div class="modal-panel compact-modal" role="dialog" aria-modal="true" aria-labelledby="userModalTitle">
+        <div class="modal-head">
+          <div>
+            <p>Новий користувач</p>
+            <h2 id="userModalTitle">Реєстрація</h2>
+          </div>
+          <button class="icon-button" data-action="close-user-modal" type="button" title="Закрити" aria-label="Закрити">×</button>
+        </div>
+        <form id="quickUserForm" class="form-grid">
+          <input type="hidden" name="role" />
+          <label>
+            <span>ПІБ</span>
+            <input name="fullName" required placeholder="Ім'я та прізвище" />
+          </label>
+          <label>
+            <span>Email</span>
+            <input name="email" type="email" required placeholder="user@example.com" />
+          </label>
+          <div class="form-actions wide">
+            <button class="secondary" data-action="close-user-modal" type="button">Скасувати</button>
+            <button type="submit">Зареєструвати</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" hidden></div>
+    <script src="app.js"></script>
+  </body>
+</html>

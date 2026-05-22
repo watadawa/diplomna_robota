@@ -1,0 +1,21 @@
+# Temporary Word files
+~$*.docx
+*.tmp
+
+# Local logs and server output
+*.log
+server*.out
+server*.err
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Dependency/build folders, if the demo is extended later
+node_modules/
+dist/
+build/
+.env
+.env.*
