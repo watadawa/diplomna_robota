@@ -1,0 +1,14 @@
+{
+  "name": "eventflow-diploma",
+  "version": "1.0.0",
+  "private": true,
+  "description": "EventFlow diploma MVP repository",
+  "scripts": {
+    "backend:dev": "npm --prefix backend run start:dev",
+    "frontend:dev": "npm --prefix frontend run dev",
+    "backend:test": "npm --prefix backend test",
+    "backend:build": "npm --prefix backend run build",
+    "frontend:build": "npm --prefix frontend run build"
+  },
+  "workspaces": ["backend", "frontend"]
+}
